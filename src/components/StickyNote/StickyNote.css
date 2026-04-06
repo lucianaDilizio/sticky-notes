@@ -1,7 +1,7 @@
 .sticky-note {
     background: #fefce8;
     border-radius: 16px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10), 0 1px 4px rgba(0,0,0,0.06);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10), 0 1px 4px rgba(0, 0, 0, 0.06);
     cursor: grab;
     user-select: none;
     display: flex;
@@ -13,7 +13,7 @@
 
 .sticky-note--dragging {
     cursor: grabbing;
-    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.18), 0 4px 12px rgba(0,0,0,0.10);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.18), 0 4px 12px rgba(0, 0, 0, 0.10);
 }
 
 .sticky-note__header {
