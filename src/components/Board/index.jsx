@@ -26,7 +26,7 @@ export default function Board() {
     function addNote() {
         const x = MARGIN + Math.random() * Math.max(0, window.innerWidth - DEFAULT_W - MARGIN * 2)
         const y = MARGIN + Math.random() * Math.max(0, window.innerHeight - DEFAULT_H - MARGIN * 2 - 72)
-        setNotes(prev => [...prev, { id: nextId++, x, y, width: DEFAULT_W, height: DEFAULT_H }])
+        setNotes(prev => [...prev, { id: nextId++, x, y, width: DEFAULT_W, height: DEFAULT_H, text: 'Test sticky' }])
     }
 
     function removeNote(id) {
@@ -50,6 +50,12 @@ export default function Board() {
         )
     }
 
+    function handleTextChange(id, text) {
+        setNotes(prev =>
+            prev.map(note => note.id === id ? { ...note, text } : note)
+        )
+    }
+
     return (
         <div className="board">
             <header className="board__header">
@@ -70,6 +76,8 @@ export default function Board() {
                             height={note.height}
                             onClose={() => removeNote(note.id)}
                             onResize={handleResize}
+                            text={note.text}
+                            onTextChange={handleTextChange}
                         />
                     ))}
                 </div>

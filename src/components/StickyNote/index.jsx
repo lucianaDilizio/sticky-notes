@@ -6,7 +6,7 @@ import './StickyNote.css'
 const MIN_W = 160
 const MIN_H = 120
 
-export default function StickyNote({ id, x, y, width, height, onClose, onResize }) {
+export default function StickyNote({ id, x, y, width, height, text, onClose, onResize, onTextChange }) {
     const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({ id })
     const resizeStart = useRef(null)
 
@@ -62,7 +62,14 @@ export default function StickyNote({ id, x, y, width, height, onClose, onResize 
                 </button>
             </div>
             <div className="sticky-note__body">
-                <p>Test sticky</p>
+                <textarea
+                    className="sticky-note__textarea"
+                    value={text}
+                    onChange={(e) => onTextChange(id, e.target.value)}
+                    onPointerDown={(e) => e.stopPropagation()}
+                    placeholder="Escribe aquí..."
+                    spellCheck={false}
+                />
             </div>
             <div
                 className="sticky-note__resize-handle"
