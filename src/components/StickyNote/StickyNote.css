@@ -61,15 +61,20 @@
     line-height: 1.6;
     cursor: text;
     user-select: text;
-    /* ellipsis when not focused */
+    /* wrap + clamp when not focused */
     overflow: hidden;
-    white-space: nowrap;
+    white-space: pre-wrap;
+    word-break: break-word;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 6;
     text-overflow: ellipsis;
     padding: 0;
 }
 
 .sticky-note__textarea:focus {
-    white-space: pre-wrap;
+    display: block;
+    -webkit-line-clamp: unset;
     overflow-y: auto;
     text-overflow: clip;
 }
