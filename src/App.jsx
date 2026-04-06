@@ -1,7 +1,10 @@
+import Board from './components/Board'
+import { NotesProvider } from './context/NotesContext'
+
 export default function App() {
     return (
-        <main>
-            <p>First commit</p>
-        </main>
+        <NotesProvider>
+            <Board />
+        </NotesProvider>
     )
 }
