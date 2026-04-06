@@ -1,7 +1,5 @@
+import Board from './components/Board'
+
 export default function App() {
-    return (
-        <main>
-            <p>First commit</p>
-        </main>
-    )
+    return <Board />
 }
