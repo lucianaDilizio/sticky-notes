@@ -6,7 +6,7 @@ import './StickyNote.css'
 const MIN_W = 160
 const MIN_H = 120
 
-export default function StickyNote({ id, x, y, width, height, text, onClose, onResize, onTextChange }) {
+const StickyNote = ({ id, x, y, width, height, text, onClose, onResize, onTextChange }) => {
     const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({ id })
     const resizeStart = useRef(null)
 
@@ -20,12 +20,12 @@ export default function StickyNote({ id, x, y, width, height, text, onClose, onR
         zIndex: isDragging ? 1000 : 1,
     }
 
-    function handleResizePointerDown(e) {
+    const handleResizePointerDown = (e) => {
         e.stopPropagation()
         e.preventDefault()
         resizeStart.current = { x: e.clientX, y: e.clientY, w: width, h: height }
 
-        function onPointerMove(ev) {
+        const onPointerMove = (ev) => {
             const dx = ev.clientX - resizeStart.current.x
             const dy = ev.clientY - resizeStart.current.y
             const newW = Math.max(MIN_W, resizeStart.current.w + dx)
@@ -33,7 +33,7 @@ export default function StickyNote({ id, x, y, width, height, text, onClose, onR
             onResize(id, newW, newH)
         }
 
-        function onPointerUp() {
+        const onPointerUp = () => {
             window.removeEventListener('pointermove', onPointerMove)
             window.removeEventListener('pointerup', onPointerUp)
             resizeStart.current = null
@@ -67,6 +67,7 @@ export default function StickyNote({ id, x, y, width, height, text, onClose, onR
                     value={text}
                     onChange={(e) => onTextChange(id, e.target.value)}
                     onPointerDown={(e) => e.stopPropagation()}
+                    onKeyDown={(e) => e.stopPropagation()}
                     placeholder="Escribe aquí..."
                     spellCheck={false}
                 />
@@ -78,3 +79,5 @@ export default function StickyNote({ id, x, y, width, height, text, onClose, onR
         </div>
     )
 }
+
+export default StickyNote
