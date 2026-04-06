@@ -1,6 +1,8 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { DndContext } from '@dnd-kit/core'
 import StickyNote from '../StickyNote'
+import Clock from '../Clock'
+import AddNoteButton from '../AddNoteButton'
 import './Board.css'
 
 const DEFAULT_W = 220
@@ -9,19 +11,8 @@ const MARGIN = 40
 
 let nextId = 1
 
-const getCurrentTime = () => {
-    const now = new Date()
-    return now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })
-}
-
 const Board = () => {
     const [notes, setNotes] = useState([])
-    const [time, setTime] = useState(getCurrentTime)
-
-    useEffect(() => {
-        const interval = setInterval(() => setTime(getCurrentTime()), 10000)
-        return () => clearInterval(interval)
-    }, [])
 
     const addNote = () => {
         const x = MARGIN + Math.random() * Math.max(0, window.innerWidth - DEFAULT_W - MARGIN * 2)
@@ -59,10 +50,8 @@ const Board = () => {
     return (
         <div className="board">
             <header className="board__header">
-                <span className="board__time">Hoy {time}</span>
-                <button className="board__add-btn" onClick={addNote}>
-                    + Nota
-                </button>
+                <Clock />
+                <AddNoteButton onClick={addNote} />
             </header>
             <DndContext onDragEnd={handleDragEnd}>
                 <div className="board__canvas">

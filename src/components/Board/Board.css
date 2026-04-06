@@ -22,34 +22,6 @@
     flex-shrink: 0;
 }
 
-.board__time {
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: #555;
-    letter-spacing: 0.01em;
-}
-
-.board__add-btn {
-    background: #3b82f6;
-    color: #fff;
-    border: none;
-    border-radius: 12px;
-    padding: 10px 22px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.15s ease, transform 0.1s ease;
-    letter-spacing: 0.01em;
-}
-
-.board__add-btn:hover {
-    background: #2563eb;
-}
-
-.board__add-btn:active {
-    transform: scale(0.97);
-}
-
 .board__canvas {
     flex: 1;
     position: relative;
