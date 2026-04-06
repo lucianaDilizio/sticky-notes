@@ -1,9 +1,13 @@
+import { useNotes } from '../../context/NotesContext'
 import './AddNoteButton.css'
 
-const AddNoteButton = ({ onClick }) => (
-    <button className="add-note-btn" onClick={onClick}>
-        + Nota
-    </button>
-)
+const AddNoteButton = () => {
+    const { addNote } = useNotes()
+    return (
+        <button className="add-note-btn" onClick={addNote}>
+            + Nota
+        </button>
+    )
+}
 
 export default AddNoteButton
