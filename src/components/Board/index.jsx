@@ -6,7 +6,7 @@ import AddNoteButton from '../AddNoteButton'
 import './Board.css'
 
 const Board = () => {
-    const { notes, removeNote, handleDragEnd, handleResize, handleTextChange } = useNotes()
+    const { notes, removeNote, handleDragEnd, handleResize, handleTextChange, handleColorChange } = useNotes()
 
     return (
         <div className="board">
@@ -28,6 +28,8 @@ const Board = () => {
                             onResize={handleResize}
                             text={note.text}
                             onTextChange={handleTextChange}
+                            color={note.color}
+                            onColorChange={handleColorChange}
                         />
                     ))}
                 </div>

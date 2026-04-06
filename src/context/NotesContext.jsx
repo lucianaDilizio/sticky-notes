@@ -1,5 +1,7 @@
 import { createContext, useContext, useState } from 'react'
 
+export const PASTEL_COLORS = ['#fefce8', '#fce7f3', '#e0f2fe', '#dcfce7', '#ede9fe']
+
 const DEFAULT_W = 220
 const DEFAULT_H = 160
 const MARGIN = 40
@@ -14,7 +16,7 @@ export const NotesProvider = ({ children }) => {
     const addNote = () => {
         const x = MARGIN + Math.random() * Math.max(0, window.innerWidth - DEFAULT_W - MARGIN * 2)
         const y = MARGIN + Math.random() * Math.max(0, window.innerHeight - DEFAULT_H - MARGIN * 2 - 72)
-        setNotes(prev => [...prev, { id: nextId++, x, y, width: DEFAULT_W, height: DEFAULT_H, text: 'Test sticky' }])
+        setNotes(prev => [...prev, { id: nextId++, x, y, width: DEFAULT_W, height: DEFAULT_H, text: 'Test sticky', color: PASTEL_COLORS[0] }])
     }
 
     const removeNote = (id) => {
@@ -44,8 +46,14 @@ export const NotesProvider = ({ children }) => {
         )
     }
 
+    const handleColorChange = (id, color) => {
+        setNotes(prev =>
+            prev.map(note => note.id === id ? { ...note, color } : note)
+        )
+    }
+
     return (
-        <NotesContext.Provider value={{ notes, addNote, removeNote, handleDragEnd, handleResize, handleTextChange }}>
+        <NotesContext.Provider value={{ notes, addNote, removeNote, handleDragEnd, handleResize, handleTextChange, handleColorChange }}>
             {children}
         </NotesContext.Provider>
     )

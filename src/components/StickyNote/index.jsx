@@ -1,12 +1,13 @@
 import { useRef } from 'react'
 import { useDraggable } from '@dnd-kit/core'
 import { CSS } from '@dnd-kit/utilities'
+import ColorPicker from '../ColorPicker'
 import './StickyNote.css'
 
 const MIN_W = 160
 const MIN_H = 120
 
-const StickyNote = ({ id, x, y, width, height, text, onClose, onResize, onTextChange }) => {
+const StickyNote = ({ id, x, y, width, height, text, color, onClose, onResize, onTextChange, onColorChange }) => {
     const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({ id })
     const resizeStart = useRef(null)
 
@@ -16,6 +17,7 @@ const StickyNote = ({ id, x, y, width, height, text, onClose, onResize, onTextCh
         top: y,
         width,
         height,
+        background: color,
         transform: CSS.Translate.toString(transform),
         zIndex: isDragging ? 1000 : 1,
     }
@@ -52,6 +54,7 @@ const StickyNote = ({ id, x, y, width, height, text, onClose, onResize, onTextCh
             {...attributes}
         >
             <div className="sticky-note__header">
+                <ColorPicker currentColor={color} onChange={(c) => onColorChange(id, c)} />
                 <button
                     className="sticky-note__close"
                     onClick={(e) => { e.stopPropagation(); onClose() }}

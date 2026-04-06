@@ -1,5 +1,4 @@
 .sticky-note {
-    background: #fefce8;
     border-radius: 16px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10), 0 1px 4px rgba(0, 0, 0, 0.06);
     cursor: grab;
@@ -18,7 +17,8 @@
 
 .sticky-note__header {
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
+    align-items: center;
     padding: 10px 10px 4px;
     flex-shrink: 0;
 }
