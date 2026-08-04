@@ -8,6 +8,10 @@ import './Board.css'
 const Board = () => {
     const { notes, removeNote, handleDragEnd, handleResize, handleTextChange, handleColorChange } = useNotes()
 
+    useMemo(() => {
+        const savedNotes = localStorage.getItem('notes')
+    }, [notes])
+
     return (
         <div className="board">
             <header className="board__header">
