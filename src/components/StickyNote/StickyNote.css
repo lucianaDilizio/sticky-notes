@@ -1,0 +1,104 @@
+.sticky-note {
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10), 0 1px 4px rgba(0, 0, 0, 0.06);
+    cursor: grab;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.15s ease;
+    position: relative;
+    overflow: visible;
+}
+
+.sticky-note--dragging {
+    cursor: grabbing;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.18), 0 4px 12px rgba(0, 0, 0, 0.10);
+}
+
+.sticky-note__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 10px 4px;
+    flex-shrink: 0;
+}
+
+.sticky-note__close {
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    line-height: 1;
+    color: #aaa;
+    cursor: pointer;
+    padding: 2px 7px;
+    border-radius: 8px;
+    transition: background 0.15s, color 0.15s;
+}
+
+.sticky-note__close:hover {
+    background: rgba(0, 0, 0, 0.08);
+    color: #555;
+}
+
+.sticky-note__body {
+    padding: 4px 14px 14px;
+    flex: 1;
+    overflow: hidden;
+    min-height: 0;
+    display: flex;
+}
+
+.sticky-note__textarea {
+    width: 100%;
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    resize: none;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #374151;
+    line-height: 1.6;
+    cursor: text;
+    user-select: text;
+    /* wrap + clamp when not focused */
+    overflow: hidden;
+    white-space: pre-wrap;
+    word-break: break-word;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 6;
+    text-overflow: ellipsis;
+    padding: 0;
+}
+
+.sticky-note__textarea:focus {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow-y: auto;
+    text-overflow: clip;
+}
+
+.sticky-note__textarea::placeholder {
+    color: #bbb;
+}
+
+/* resize handle — bottom-right corner */
+.sticky-note__resize-handle {
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    width: 14px;
+    height: 14px;
+    cursor: se-resize;
+    /* visual dots */
+    background-image: radial-gradient(circle, #bbb 1px, transparent 1px);
+    background-size: 4px 4px;
+    background-position: bottom right;
+    opacity: 0.5;
+    transition: opacity 0.15s;
+}
+
+.sticky-note:hover .sticky-note__resize-handle {
+    opacity: 1;
+}
